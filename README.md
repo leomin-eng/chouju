@@ -33,10 +33,10 @@ bin/rails s
 
 ## 設計資料
 
-- [チェックシート]([共有リンク])
-- [カタログ設計]([共有リンク])
-- [テーブル定義書]([共有リンク])
-- [ワイヤーフレーム]([共有リンク])
+- [チェックシート](https://docs.google.com/spreadsheets/d/1Ax1T0DVyJsjmypDhBlJqr1qOeMaPZ5O9nEW0qEzxhM0/edit?usp=sharing)
+- [カタログ設計](https://docs.google.com/spreadsheets/d/11ZjLrFQnUtkQkX0AxhYA6QL40P4xA0z6V4YXT4We9JY/edit?usp=sharing)
+- [テーブル定義書](https://docs.google.com/spreadsheets/d/1yruIFuGd1cmYm_jRsU_ErlgyupKo0ni5jMEQeizTsWc/edit?usp=sharing)
+- [ワイヤーフレーム](https://drive.google.com/file/d/1L1vR30inOn5HGskEbs_dti3l7gGisG4p/view)
 
 ### ER図
 
@@ -44,4 +44,5 @@ bin/rails s
 
 ### 画面遷移図
 
-![画面遷移図](docs/screen-transition.png)
+![画面遷移図(1/2)](docs/screen-transition1.png)
+![画面遷移図(2/2)](docs/screen-transition2.png)

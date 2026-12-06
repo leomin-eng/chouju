@@ -112,3 +112,25 @@ jobs:
           name: screenshots
           path: tmp/screenshots
           if-no-files-found: ignore
+
+  # Temporary diagnostic job: generate the security-only lockfile using Bundler.
+  lockfile-candidate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby without installing the old bundle
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: false
+
+      - name: Resolve patched gems and generate checksums
+        run: |
+          ruby -e 'path = "Gemfile"; source = File.read(path); abort "unexpected Gemfile" unless source.include?(%q{gem "image_processing", "~> 1.2"}); File.write(path, source.sub(%q{gem "image_processing", "~> 1.2"}, %q{gem "image_processing", "~> 2.2"}))'
+          bundle lock --update image_processing rack websocket-driver --conservative --add-checksums
+          echo LOCKFILE_CANDIDATE_BEGIN
+          cat Gemfile.lock
+          echo LOCKFILE_CANDIDATE_END

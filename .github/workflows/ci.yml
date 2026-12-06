@@ -103,7 +103,7 @@ jobs:
         run: bin/rails db:prepare
 
       - name: Run RSpec (including system specs when added)
-        run: bundle exec rspec --fail-if-no-examples
+        run: ruby script/ci_rspec.rb
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4

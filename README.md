@@ -35,7 +35,7 @@ bin/rails s
 
 ```bash
 RAILS_ENV=test bin/rails db:prepare
-RAILS_ENV=test bundle exec rspec --fail-if-no-examples
+RAILS_ENV=test ruby script/ci_rspec.rb
 
 bin/rubocop
 bin/brakeman --no-pager
@@ -43,7 +43,7 @@ bin/bundler-audit
 bin/importmap audit
 ```
 
-全体の確認には `bin/ci` も使用できます。RSpecは `spec/**/*_spec.rb` を対象とし、将来追加するsystem specも含めて実行します。
+全体の確認には `bin/ci` も使用できます。`script/ci_rspec.rb` は `bundle exec rspec` を実行し、JSON結果から実行件数を検証します。RSpecは `spec/**/*_spec.rb` を対象とし、将来追加するsystem specも含めて実行します。
 
 GitHub Actionsでは一時的なPostgreSQL 18サービスを起動し、テストDBの準備後にRSpecを実行します。CI内の接続情報は一時的なテスト環境専用で、本番DBには使用しません。テストが0件の場合は失敗として扱います。CIの成功を確認してからPRをマージしてください。
 

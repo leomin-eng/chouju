@@ -68,7 +68,7 @@ end
 gem "devise", "~> 5.0"
 gem "rails-i18n", "~> 8.1"
 
-gem "rspec-rails", "~> 8.1", groups: [:development, :test]
-gem "factory_bot_rails", "~> 6.5", groups: [:development, :test]
+gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
+gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
 
 gem "devise-i18n", "~> 1.16"

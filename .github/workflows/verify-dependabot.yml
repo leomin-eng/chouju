@@ -1,0 +1,134 @@
+name: Dependabot scoped runtime verification
+on:
+  push:
+    branches: [ verify/dependabot-20261206 ]
+permissions:
+  contents: read
+jobs:
+  ruby-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: puma
+            sha: ea7f3b8506b102ce1230a26dc39a575b1db0cfb3
+            version: '8.1.4'
+          - kind: selenium
+            sha: 9470b918035c6b6b9edb97105cb7264e5710f754
+            version: '4.54.0'
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: chouju_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d chouju_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/chouju_test
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Prepare test DB and run existing RSpec
+        run: |
+          bin/rails db:prepare
+          ruby script/ci_rspec.rb
+      - name: Verify real server and browser lifecycle
+        env:
+          PROBE_KIND: ${{ matrix.kind }}
+          EXPECTED_VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          if [ "$PROBE_KIND" = puma ]; then
+            bundle exec ruby -e 'require "puma"; abort "wrong Puma" unless Puma::Const::PUMA_VERSION == ENV.fetch("EXPECTED_VERSION"); puts "PUMA_VERSION=#{Puma::Const::PUMA_VERSION}"'
+          else
+            bundle exec ruby -e 'require "selenium-webdriver"; abort "wrong Selenium" unless Selenium::WebDriver::VERSION == ENV.fetch("EXPECTED_VERSION"); puts "SELENIUM_VERSION=#{Selenium::WebDriver::VERSION}"'
+          fi
+          bundle exec puma -C config/puma.rb -b tcp://127.0.0.1:3000 > /tmp/puma-probe.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; cat /tmp/puma-probe.log' EXIT
+          curl --fail --silent --show-error --retry 25 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/up > /tmp/probe-response.html
+          echo HTTP_UP_PASS
+          if [ "$PROBE_KIND" = selenium ]; then
+            google-chrome --version
+            chromedriver --version
+            bundle exec ruby -e '
+              require "selenium-webdriver"
+              options = Selenium::WebDriver::Chrome::Options.new
+              options.add_argument("--headless=new")
+              options.add_argument("--no-sandbox")
+              options.add_argument("--disable-dev-shm-usage")
+              driver = Selenium::WebDriver.for(:chrome, options: options)
+              begin
+                driver.navigate.to("http://127.0.0.1:3000/up")
+                abort "wrong URL" unless driver.current_url.end_with?("/up")
+                abort "unexpected response" unless driver.page_source.include?("green")
+                puts "BROWSER_NAVIGATION_PASS"
+              ensure
+                driver.quit
+              end
+              puts "BROWSER_QUIT_PASS"
+            '
+          fi
+          kill -TERM "$server_pid"
+          wait "$server_pid"
+          trap - EXIT
+          cat /tmp/puma-probe.log
+          echo SERVER_SHUTDOWN_PASS
+  artifact-failure-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify known workflow candidate
+        uses: actions/checkout@v6
+        with:
+          ref: 8b307cf44cb24c2297672c345172151e892f8be8
+          persist-credentials: false
+      - name: Create synthetic screenshot and simulate failure
+        run: |
+          test "$(git rev-parse HEAD)" = 8b307cf44cb24c2297672c345172151e892f8be8
+          grep -F 'uses: actions/upload-artifact@v7' .github/workflows/ci.yml
+          mkdir -p tmp/screenshots
+          printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aGzQAAAAASUVORK5CYII=' | base64 -d > tmp/screenshots/probe.png
+          sha256sum tmp/screenshots/probe.png
+          echo INTENTIONAL_TEST_FAILURE
+          exit 1
+      - name: Keep screenshots from failed system tests
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screenshots
+          path: tmp/screenshots
+          if-no-files-found: ignore
+          retention-days: 1
+  artifact-download-probe:
+    runs-on: ubuntu-latest
+    needs: artifact-failure-probe
+    if: always()
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: screenshots
+          path: /tmp/probe
+      - name: Verify synthetic screenshot bytes
+        run: |
+          printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aGzQAAAAASUVORK5CYII=' | base64 -d > /tmp/expected.png
+          cmp /tmp/expected.png /tmp/probe/probe.png
+          sha256sum /tmp/probe/probe.png
+          echo ARTIFACT_DOWNLOAD_PASS

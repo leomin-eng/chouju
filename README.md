@@ -11,25 +11,41 @@
 
 ## 実行手順
 
+RubyとPostgreSQLをインストールしてから実行してください。以下はLinux（WSLを含む）の例です。
+
 ```bash
-# 1. クローン
 git clone https://github.com/leomin-eng/chouju.git
 cd chouju
 
-# 2. 依存関係のインストール
 bundle install
-
-# 3. PostgreSQLの起動
 sudo service postgresql start
 
-# 4. データベースの作成
-bin/rails db:create
+# PostgreSQLに現在のOSユーザーのロールがない場合のみ実行
+# sudo -u postgres createuser --createdb "$(whoami)"
 
-# 5. 起動
+bin/rails db:prepare
 bin/rails s
 ```
 
-起動後、ブラウザで http://localhost:3000 にアクセスしてください。
+現時点の起動確認URLは http://localhost:3000/up です。トップページは後続Issueで実装します。
+
+## テスト・品質確認
+
+開発用とテスト用のデータベースは分離してください。既定のテストDB名は `chouju_test` です。接続先を変更する場合はテスト専用の `DATABASE_URL` を設定してください。
+
+```bash
+RAILS_ENV=test bin/rails db:prepare
+RAILS_ENV=test bundle exec rspec --fail-if-no-examples
+
+bin/rubocop
+bin/brakeman --no-pager
+bin/bundler-audit
+bin/importmap audit
+```
+
+全体の確認には `bin/ci` も使用できます。RSpecは `spec/**/*_spec.rb` を対象とし、将来追加するsystem specも含めて実行します。
+
+GitHub Actionsでは一時的なPostgreSQL 18サービスを起動し、テストDBの準備後にRSpecを実行します。CI内の接続情報は一時的なテスト環境専用で、本番DBには使用しません。テストが0件の場合は失敗として扱います。CIの成功を確認してからPRをマージしてください。
 
 ## 設計資料
 

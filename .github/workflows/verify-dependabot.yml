@@ -13,10 +13,10 @@ jobs:
       matrix:
         include:
           - kind: puma
-            sha: ea7f3b8506b102ce1230a26dc39a575b1db0cfb3
+            sha: 0ad194c6fada1b6d9f5a226510bdf665109a62e1
             version: '8.1.4'
           - kind: selenium
-            sha: 9470b918035c6b6b9edb97105cb7264e5710f754
+            sha: 0ad194c6fada1b6d9f5a226510bdf665109a62e1
             version: '4.54.0'
     services:
       postgres:

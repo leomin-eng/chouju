@@ -87,10 +87,18 @@ jobs:
             '
           fi
           kill -TERM "$server_pid"
-          wait "$server_pid"
+          exit_status=0
+          wait "$server_pid" || exit_status=$?
+          test "$exit_status" -eq 0 || test "$exit_status" -eq 143
+          if kill -0 "$server_pid" 2>/dev/null; then
+            echo "Server process still running"; exit 1
+          fi
+          if curl --silent --fail --max-time 3 http://127.0.0.1:3000/up >/dev/null; then
+            echo "Server still responding"; exit 1
+          fi
           trap - EXIT
           cat /tmp/puma-probe.log
-          echo SERVER_SHUTDOWN_PASS
+          echo "SERVER_SHUTDOWN_PASS exit=$exit_status"
   artifact-failure-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5

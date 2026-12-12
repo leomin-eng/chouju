@@ -63,6 +63,11 @@ RSpec.describe "管理者ユーザー管理", type: :request do
       expect(target.reload.name).to eq "新しい名前"
     end
 
+    it "権限(admin)は変更できない" do
+      patch admin_user_path(target), params: { user: { admin: true } }
+      expect(target.reload.admin).to be false
+    end
+
     it "不正な値では更新できない" do
       patch admin_user_path(target), params: { user: { name: "" } }
       expect(response).to have_http_status(:unprocessable_content)

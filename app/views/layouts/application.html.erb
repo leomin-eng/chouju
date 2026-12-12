@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title><%= content_for(:title) || "Chouju" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +24,23 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="site-header">
+      <%= link_to "ChouJu", root_path, class: "site-logo" %>
+    </header>
+
+    <% if notice %>
+      <p class="flash flash-notice"><%= notice %></p>
+    <% end %>
+    <% if alert %>
+      <p class="flash flash-alert"><%= alert %></p>
+    <% end %>
+
+    <main class="site-main">
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <small>© 2026 ChouJu All RIGHTS RESERVED.</small>
+    </footer>
   </body>
 </html>

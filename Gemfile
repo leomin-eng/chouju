@@ -72,3 +72,5 @@ gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
 
 gem "devise-i18n", "~> 1.16"
+
+gem "kaminari", "~> 1.3"

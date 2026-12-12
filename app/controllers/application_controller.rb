@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
 
   protected
   def after_sign_in_path_for(resource)
-    resource.admin? ? admin_users_path : root_path
+    resource.admin? ? admin_users_path : health_records_path
   end
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [ :name ])

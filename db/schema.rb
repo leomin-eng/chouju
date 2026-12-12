@@ -10,9 +10,30 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_101726) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_093821) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "health_records", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.decimal "height", precision: 4, scale: 1
+    t.decimal "weight", precision: 4, scale: 1
+    t.decimal "body_fat_percentage", precision: 4, scale: 1
+    t.integer "blood_pressure_systolic"
+    t.integer "blood_pressure_diastolic"
+    t.decimal "sleep_hours", precision: 3, scale: 1
+    t.datetime "recorded_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "recorded_at"], name: "index_health_records_on_user_id_and_recorded_at"
+    t.index ["user_id"], name: "index_health_records_on_user_id"
+    t.check_constraint "blood_pressure_diastolic IS NULL OR blood_pressure_diastolic >= 30 AND blood_pressure_diastolic <= 150", name: "health_records_diastolic_range"
+    t.check_constraint "blood_pressure_systolic IS NULL OR blood_pressure_systolic >= 50 AND blood_pressure_systolic <= 250", name: "health_records_systolic_range"
+    t.check_constraint "body_fat_percentage IS NULL OR body_fat_percentage >= 1::numeric AND body_fat_percentage <= 70::numeric", name: "health_records_body_fat_range"
+    t.check_constraint "height IS NULL OR height >= 50::numeric AND height <= 250::numeric", name: "health_records_height_range"
+    t.check_constraint "sleep_hours IS NULL OR sleep_hours >= 0::numeric AND sleep_hours <= 24::numeric", name: "health_records_sleep_range"
+    t.check_constraint "weight IS NULL OR weight >= 10::numeric AND weight <= 300::numeric", name: "health_records_weight_range"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "name", limit: 255, null: false
@@ -24,4 +45,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_101726) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "health_records", "users"
 end

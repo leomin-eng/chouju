@@ -1,0 +1,23 @@
+ja:
+  activerecord:
+    models:
+      health_record: 健康記録
+    attributes:
+      health_record:
+        height: 身長
+        weight: 体重
+        body_fat_percentage: 体脂肪率
+        blood_pressure_systolic: 最高血圧
+        blood_pressure_diastolic: 最低血圧
+        sleep_hours: 睡眠時間
+        recorded_at: 測定日時
+    errors:
+      models:
+        health_record:
+          attributes:
+            recorded_at:
+              future: は未来の日時にできません
+            blood_pressure_diastolic:
+              greater_than_systolic: は最高血圧以下にしてください
+            base:
+              no_measurement: 測定項目を1つ以上入力してください

@@ -1,0 +1,40 @@
+module Admin
+  class UsersController < BaseController
+    before_action :set_user, only: %i[show edit update destroy]
+
+    def index
+      @users = User.order(:id)
+    end
+
+    def show; end
+
+    def edit; end
+
+    def update
+      if @user.update(user_params)
+        redirect_to admin_user_path(@user), notice: "ユーザー情報を更新しました。"
+      else
+        render :edit, status: :unprocessable_content
+      end
+    end
+
+    def destroy
+      if @user == current_user
+        redirect_to admin_users_path, alert: "自分自身は削除できません。"
+      else
+        @user.destroy
+        redirect_to admin_users_path, notice: "ユーザーを削除しました。"
+      end
+    end
+
+    private
+
+    def set_user
+      @user = User.find(params[:id])
+    end
+
+    def user_params
+      params.require(:user).permit(:name, :email)
+    end
+  end
+end

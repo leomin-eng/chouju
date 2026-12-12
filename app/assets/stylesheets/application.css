@@ -143,3 +143,5 @@ body {
   font: inherit;
   padding: 8px 24px;
 }
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; }
+.admin-table th, .admin-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; text-align: left; }

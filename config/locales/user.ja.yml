@@ -5,3 +5,5 @@ ja:
     attributes:
       user:
         name: 名前
+        email: Eメール
+        admin: 管理者

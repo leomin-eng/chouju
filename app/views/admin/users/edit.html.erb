@@ -1,0 +1,10 @@
+<% provide(:title, "ユーザー編集") %>
+<h1>ユーザー編集</h1>
+<%= form_with model: @user, url: admin_user_path(@user) do |f| %>
+  <%= render "devise/shared/error_messages", resource: @user %>
+  <div class="field"><p><%= f.label :name %></p><p><%= f.text_field :name %></p></div>
+  <div class="field"><p><%= f.label :email %></p><p><%= f.email_field :email %></p></div>
+  <div class="field"><p><%= f.check_box :admin %> <%= f.label :admin, "管理者" %></p></div>
+  <div class="actions"><%= f.submit "更新" %></div>
+<% end %>
+<p><%= link_to "詳細へ戻る", admin_user_path(@user) %></p>

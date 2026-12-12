@@ -1,10 +1,91 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+:root {
+  --color-main: #2e7d5b;
+  --color-bg: #f6faf7;
+  --color-text: #1f2d27;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.site-header {
+  background: var(--color-main);
+  padding: 12px 24px;
+}
+
+.site-logo {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.site-footer {
+  background: #fff;
+  border-top: 1px solid #d6e4dc;
+  text-align: center;
+  padding: 12px;
+}
+
+.flash {
+  margin: 0;
+  padding: 12px 24px;
+  text-align: center;
+}
+
+.flash-notice {
+  background: #e3f4ea;
+  color: #1b5e3f;
+}
+
+.flash-alert {
+  background: #fdeaea;
+  color: #8a1f1f;
+}
+
+.hero h1 {
+  color: var(--color-main);
+  font-size: 2.2rem;
+  margin: 0 0 8px;
+}
+
+.tagline {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0 0 16px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.features li {
+  background: #fff;
+  border-left: 6px solid var(--color-main);
+  border-radius: 4px;
+  padding: 12px 16px;
+}

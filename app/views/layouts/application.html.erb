@@ -26,6 +26,15 @@
   <body>
     <header class="site-header">
       <%= link_to "ChouJu", root_path, class: "site-logo" %>
+      <nav class="site-nav">
+        <% if user_signed_in? %>
+          <span class="site-user"><%= current_user.name %>さん</span>
+          <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-button" %>
+        <% else %>
+          <%= link_to "ログイン", new_user_session_path %>
+          <%= link_to "アカウント登録", new_user_registration_path %>
+        <% end %>
+      </nav>
     </header>
 
     <% if notice %>

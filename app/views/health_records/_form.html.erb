@@ -1,0 +1,52 @@
+<%= form_with model: health_record do |f| %>
+  <% if health_record.errors.any? %>
+    <div class="error-messages" role="alert">
+      <p><%= health_record.errors.count %>件のエラーがあります。</p>
+      <ul>
+        <% health_record.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= f.label :recorded_at, "測定日時" %>
+    <%= f.datetime_local_field :recorded_at %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :height, "身長 (cm)" %>
+    <%= f.number_field :height, step: "any" %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :weight, "体重 (kg)" %>
+    <%= f.number_field :weight, step: "any" %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :body_fat_percentage, "体脂肪率 (%)" %>
+    <%= f.number_field :body_fat_percentage, step: "any" %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :blood_pressure_systolic, "最高血圧 (mmHg)" %>
+    <%= f.number_field :blood_pressure_systolic, step: "any" %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :blood_pressure_diastolic, "最低血圧 (mmHg)" %>
+    <%= f.number_field :blood_pressure_diastolic, step: "any" %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :sleep_hours, "睡眠時間 (時間)" %>
+    <%= f.number_field :sleep_hours, step: "any" %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "保存する" %>
+    <%= link_to "一覧に戻る", health_records_path %>
+  </div>
+<% end %>

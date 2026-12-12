@@ -145,3 +145,96 @@ body {
 }
 .admin-table { width: 100%; border-collapse: collapse; background: #fff; }
 .admin-table th, .admin-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+/* 健康記録 */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  max-width: 420px;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input {
+  padding: 8px 10px;
+  border: 1px solid #c9d1cc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.form-actions input[type="submit"] {
+  padding: 10px 24px;
+  background: #2e7d5b;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.error-messages {
+  max-width: 420px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: #fdecea;
+  border: 1px solid #f5c2c0;
+  border-radius: 6px;
+  color: #8a1f17;
+}
+
+.error-messages ul {
+  margin: 8px 0 0 20px;
+  padding: 0;
+}
+
+.record-table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+
+.record-table th,
+.record-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #dde3df;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.record-table .button_to {
+  display: inline;
+}
+
+.record-table .button_to button {
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.record-detail dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.record-detail dd {
+  margin: 4px 0 0;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.pagination .current {
+  font-weight: 700;
+}

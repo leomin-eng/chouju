@@ -28,6 +28,7 @@
       <%= link_to "ChouJu", root_path, class: "site-logo" %>
       <nav class="site-nav">
         <% if user_signed_in? %>
+        <%= link_to "健康記録", health_records_path %>
         <% if current_user.admin? %>
           <%= link_to "管理画面", admin_users_path %>
         <% end %>

@@ -1,0 +1,42 @@
+<h1>健康記録</h1>
+
+<p><%= link_to "新しい記録を登録する", new_health_record_path %></p>
+
+<% if @health_records.empty? %>
+  <p>まだ記録がありません。</p>
+<% else %>
+  <table class="record-table">
+    <thead>
+      <tr>
+        <th>測定日時</th>
+        <th>身長</th>
+        <th>体重</th>
+        <th>体脂肪率</th>
+        <th>最高血圧</th>
+        <th>最低血圧</th>
+        <th>睡眠時間</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @health_records.each do |record| %>
+        <tr>
+          <td><%= display_recorded_at(record.recorded_at) %></td>
+          <td><%= display_value(record.height, " cm") %></td>
+          <td><%= display_value(record.weight, " kg") %></td>
+          <td><%= display_value(record.body_fat_percentage, " %") %></td>
+          <td><%= display_value(record.blood_pressure_systolic) %></td>
+          <td><%= display_value(record.blood_pressure_diastolic) %></td>
+          <td><%= display_value(record.sleep_hours, " 時間") %></td>
+          <td>
+            <%= link_to "詳細", record %>
+            <%= link_to "編集", edit_health_record_path(record) %>
+            <%= button_to "削除", record, method: :delete, form: { data: { turbo_confirm: "この記録を削除しますか?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @health_records %>
+<% end %>

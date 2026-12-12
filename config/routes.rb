@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "home#index"
   devise_for :users
+  resources :health_records
   namespace :admin do
     resources :users, only: %i[index show edit update destroy]
   end

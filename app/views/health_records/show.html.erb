@@ -1,0 +1,23 @@
+<h1>健康記録の詳細</h1>
+
+<dl class="record-detail">
+  <dt>測定日時</dt>
+  <dd><%= display_recorded_at(@health_record.recorded_at) %></dd>
+  <dt>身長</dt>
+  <dd><%= display_value(@health_record.height, " cm") %></dd>
+  <dt>体重</dt>
+  <dd><%= display_value(@health_record.weight, " kg") %></dd>
+  <dt>体脂肪率</dt>
+  <dd><%= display_value(@health_record.body_fat_percentage, " %") %></dd>
+  <dt>最高血圧</dt>
+  <dd><%= display_value(@health_record.blood_pressure_systolic, " mmHg") %></dd>
+  <dt>最低血圧</dt>
+  <dd><%= display_value(@health_record.blood_pressure_diastolic, " mmHg") %></dd>
+  <dt>睡眠時間</dt>
+  <dd><%= display_value(@health_record.sleep_hours, " 時間") %></dd>
+</dl>
+
+<p>
+  <%= link_to "編集する", edit_health_record_path(@health_record) %>
+  <%= link_to "一覧に戻る", health_records_path %>
+</p>

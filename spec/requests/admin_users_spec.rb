@@ -89,10 +89,10 @@ RSpec.describe "管理者ユーザー管理", type: :request do
       expect(response).to redirect_to(admin_users_path)
     end
 
-    it "一般ユーザーはトップへ移動する" do
+    it "一般ユーザーは健康記録一覧へ移動する" do
       create(:user, email: "g@example.com", password: "password123")
       post user_session_path, params: { user: { email: "g@example.com", password: "password123" } }
-      expect(response).to redirect_to(root_path)
+      expect(response).to redirect_to(health_records_path)
     end
   end
 end

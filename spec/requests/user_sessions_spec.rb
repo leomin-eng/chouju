@@ -4,9 +4,9 @@ RSpec.describe "ログイン・ログアウト", type: :request do
   let!(:user) { create(:user, email: "login@example.com", password: "password123") }
 
   describe "POST /users/sign_in" do
-    it "正しい情報ならログインして、トップページへ移動する" do
+    it "正しい情報ならログインして、健康記録一覧へ移動する" do
       post user_session_path, params: { user: { email: "login@example.com", password: "password123" } }
-      expect(response).to redirect_to(root_path)
+      expect(response).to redirect_to(health_records_path)
       get edit_user_registration_path
       expect(response).to have_http_status(:ok)
     end

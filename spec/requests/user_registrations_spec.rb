@@ -14,10 +14,10 @@ RSpec.describe "ユーザー登録", type: :request do
 
   describe "POST /users" do
     context "有効な情報の場合" do
-      it "ユーザーが作成され、トップページへ移動する" do
+      it "ユーザーが作成され、健康記録一覧へ移動する" do
         expect { post user_registration_path, params: valid_params }
           .to change(User, :count).by(1)
-        expect(response).to redirect_to(root_path)
+        expect(response).to redirect_to(health_records_path)
       end
 
       it "登録後はログイン状態になる" do

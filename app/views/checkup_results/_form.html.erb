@@ -1,0 +1,36 @@
+<%= form_with model: [ medical_checkup, checkup_result ] do |f| %>
+  <% if checkup_result.errors.any? %>
+    <div class="error-messages">
+      <ul>
+        <% checkup_result.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= f.label :item_name %>
+    <%= f.text_field :item_name %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :value %>
+    <%= f.number_field :value, step: "any" %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :unit %>
+    <%= f.text_field :unit %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :judgement %>
+    <%= f.select :judgement, CheckupResult::JUDGEMENTS, include_blank: "選択しない" %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "保存する" %>
+    <%= link_to "戻る", medical_checkup_path(medical_checkup) %>
+  </div>
+<% end %>

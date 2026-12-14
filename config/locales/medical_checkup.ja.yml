@@ -1,0 +1,23 @@
+ja:
+  activerecord:
+    models:
+      medical_checkup: 健診
+      checkup_result: 検査結果
+    attributes:
+      medical_checkup:
+        user: ユーザー
+        checkup_date: 健診日
+        institution_name: 機関名
+        notes: 備考
+      checkup_result:
+        medical_checkup: 健診
+        item_name: 検査項目名
+        value: 測定値
+        unit: 単位
+        judgement: 判定
+    errors:
+      models:
+        medical_checkup:
+          attributes:
+            checkup_date:
+              future: は今日以前の日付にしてください

@@ -1,9 +1,9 @@
 <h1>健診情報</h1>
 
-<p>
-  <%= link_to "健診を登録する", new_medical_checkup_path, class: "button" %>
+<div class="link-list">
+  <%= link_to "健診を登録する", new_medical_checkup_path %>
   <%= link_to "検査項目ごとの比較", checkup_results_path %>
-</p>
+</div>
 
 <% if @medical_checkups.empty? %>
   <p>健診情報はまだありません。</p>

@@ -238,3 +238,21 @@ body {
 .pagination .current {
   font-weight: 700;
 }
+
+/* リンクを縦に並べる */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+/* ゲストログイン */
+.guest-login {
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}

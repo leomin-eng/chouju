@@ -1,0 +1,55 @@
+<h1>健診の詳細</h1>
+
+<dl class="record-detail">
+  <dt>健診日</dt>
+  <dd><%= l(@medical_checkup.checkup_date, format: "%Y/%m/%d") %></dd>
+  <dt>機関名</dt>
+  <dd><%= @medical_checkup.institution_name %></dd>
+  <dt>備考</dt>
+  <dd><%= simple_format(@medical_checkup.notes.presence || "-") %></dd>
+</dl>
+
+<p>
+  <%= link_to "編集", edit_medical_checkup_path(@medical_checkup) %>
+  <%= button_to "削除", medical_checkup_path(@medical_checkup), method: :delete,
+        form: { data: { turbo_confirm: "この健診情報と検査結果をすべて削除します。よろしいですか?" } } %>
+  <%= link_to "一覧へ戻る", medical_checkups_path %>
+</p>
+
+<h2>検査結果</h2>
+
+<p>
+  <%= link_to "検査結果を追加する", new_medical_checkup_checkup_result_path(@medical_checkup) %>
+  <%= link_to "検査項目ごとの比較", checkup_results_path %>
+</p>
+
+<% if @checkup_results.empty? %>
+  <p>検査結果はまだありません。</p>
+<% else %>
+  <table class="record-table">
+    <thead>
+      <tr>
+        <th>検査項目名</th>
+        <th>測定値</th>
+        <th>単位</th>
+        <th>判定</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @checkup_results.each do |result| %>
+        <tr>
+          <td><%= result.item_name %></td>
+          <td><%= number_with_precision(result.value, precision: 2, strip_insignificant_zeros: true) %></td>
+          <td><%= result.unit.presence || "-" %></td>
+          <td><%= result.judgement.presence || "-" %></td>
+          <td>
+            <%= link_to "編集", edit_medical_checkup_checkup_result_path(@medical_checkup, result) %>
+            <%= button_to "削除", medical_checkup_checkup_result_path(@medical_checkup, result), method: :delete,
+                  form: { data: { turbo_confirm: "この検査結果を削除します。よろしいですか?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

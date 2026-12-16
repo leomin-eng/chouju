@@ -1,0 +1,33 @@
+<h1>健診情報</h1>
+
+<p>
+  <%= link_to "健診を登録する", new_medical_checkup_path, class: "button" %>
+  <%= link_to "検査項目ごとの比較", checkup_results_path %>
+</p>
+
+<% if @medical_checkups.empty? %>
+  <p>健診情報はまだありません。</p>
+<% else %>
+  <table class="record-table">
+    <thead>
+      <tr>
+        <th>健診日</th>
+        <th>機関名</th>
+        <th>検査項目数</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @medical_checkups.each do |medical_checkup| %>
+        <tr>
+          <td><%= l(medical_checkup.checkup_date, format: "%Y/%m/%d") %></td>
+          <td><%= medical_checkup.institution_name %></td>
+          <td><%= medical_checkup.checkup_results.size %></td>
+          <td><%= link_to "詳細", medical_checkup_path(medical_checkup) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @medical_checkups %>
+<% end %>

@@ -1,0 +1,44 @@
+<h1>検査項目ごとの比較</h1>
+
+<%= form_with url: checkup_results_path, method: :get do |f| %>
+  <div class="form-field">
+    <%= f.label :item_name, "検査項目" %>
+    <%= f.select :item_name, @item_names, { include_blank: "選択してください", selected: @item_name } %>
+    <%= f.submit "表示する", name: nil %>
+  </div>
+<% end %>
+
+<% if @item_names.empty? %>
+  <p>検査結果がまだ登録されていません。</p>
+<% elsif @item_name.present? %>
+  <h2><%= @item_name %>の推移</h2>
+
+  <% if @checkup_results.empty? %>
+    <p>この項目の検査結果はありません。</p>
+  <% else %>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th>健診日</th>
+          <th>機関名</th>
+          <th>測定値</th>
+          <th>単位</th>
+          <th>判定</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @checkup_results.each do |result| %>
+          <tr>
+            <td><%= link_to l(result.medical_checkup.checkup_date, format: "%Y/%m/%d"), medical_checkup_path(result.medical_checkup) %></td>
+            <td><%= result.medical_checkup.institution_name %></td>
+            <td><%= number_with_precision(result.value, precision: 2, strip_insignificant_zeros: true) %></td>
+            <td><%= result.unit.presence || "-" %></td>
+            <td><%= result.judgement.presence || "-" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+<% end %>
+
+<p><%= link_to "健診一覧へ戻る", medical_checkups_path %></p>

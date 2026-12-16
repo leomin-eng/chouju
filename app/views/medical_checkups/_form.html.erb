@@ -1,0 +1,31 @@
+<%= form_with model: medical_checkup do |f| %>
+  <% if medical_checkup.errors.any? %>
+    <div class="error-messages">
+      <ul>
+        <% medical_checkup.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= f.label :checkup_date %>
+    <%= f.date_field :checkup_date %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :institution_name %>
+    <%= f.text_field :institution_name %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :notes %>
+    <%= f.text_area :notes, rows: 4 %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "保存する" %>
+    <%= link_to "戻る", medical_checkups_path %>
+  </div>
+<% end %>

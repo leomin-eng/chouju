@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_093821) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_101713) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "checkup_results", force: :cascade do |t|
+    t.bigint "medical_checkup_id", null: false
+    t.string "item_name", null: false
+    t.decimal "value", precision: 10, scale: 2, null: false
+    t.string "unit"
+    t.string "judgement"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["medical_checkup_id", "item_name"], name: "index_checkup_results_on_medical_checkup_id_and_item_name"
+    t.index ["medical_checkup_id"], name: "index_checkup_results_on_medical_checkup_id"
+  end
 
   create_table "health_records", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -35,6 +47,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_093821) do
     t.check_constraint "weight IS NULL OR weight >= 10::numeric AND weight <= 300::numeric", name: "health_records_weight_range"
   end
 
+  create_table "medical_checkups", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.date "checkup_date", null: false
+    t.string "institution_name", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "checkup_date"], name: "index_medical_checkups_on_user_id_and_checkup_date"
+    t.index ["user_id"], name: "index_medical_checkups_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name", limit: 255, null: false
     t.string "email", limit: 255, null: false
@@ -46,5 +69,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_093821) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "checkup_results", "medical_checkups"
   add_foreign_key "health_records", "users"
+  add_foreign_key "medical_checkups", "users"
 end

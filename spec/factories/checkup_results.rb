@@ -1,9 +1,9 @@
 FactoryBot.define do
   factory :checkup_result do
-    medical_checkup { nil }
-    item_name { "MyString" }
-    value { "9.99" }
-    unit { "MyString" }
-    judgement { "MyString" }
+    medical_checkup
+    item_name { "LDLコレステロール" }
+    value { 120.5 }
+    unit { "mg/dL" }
+    judgement { "正常" }
   end
 end

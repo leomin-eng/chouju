@@ -8,8 +8,8 @@
     <% @users.each do |user| %>
       <tr>
         <td><%= user.id %></td>
-        <td><%= user.name %></td>
-        <td><%= user.email %></td>
+        <td><%= user.name_for(current_user) %></td>
+        <td><%= user.email_for(current_user) %></td>
         <td><%= user.admin? ? "管理者" : "一般" %></td>
         <td><%= link_to "詳細", admin_user_path(user) %></td>
       </tr>

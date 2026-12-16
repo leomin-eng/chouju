@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   root "home#index"
   devise_for :users
+    devise_scope :user do
+    post "guest_sign_in", to: "guest_sessions#create", as: :guest_sign_in
+    post "guest_admin_sign_in", to: "guest_sessions#create_admin", as: :guest_admin_sign_in
+  end
   resources :health_records
   resources :medical_checkups do
   resources :checkup_results, only: [ :new, :create, :edit, :update, :destroy ]

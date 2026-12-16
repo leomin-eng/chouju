@@ -22,5 +22,9 @@
     <%= f.submit t('.sign_in') %>
   </div>
 <% end %>
-
+<div class="guest-login">
+  <h3>ゲストログイン</h3>
+  <%= button_to "ゲストログイン(一般ユーザー)", guest_sign_in_path, method: :post %>
+  <%= button_to "ゲストログイン(管理者)", guest_admin_sign_in_path, method: :post %>
+</div>
 <%= render "devise/shared/links" %>

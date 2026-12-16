@@ -18,10 +18,10 @@
 
 <h2>検査結果</h2>
 
-<p>
+<div class="link-list">
   <%= link_to "検査結果を追加する", new_medical_checkup_checkup_result_path(@medical_checkup) %>
   <%= link_to "検査項目ごとの比較", checkup_results_path %>
-</p>
+</div>
 
 <% if @checkup_results.empty? %>
   <p>検査結果はまだありません。</p>

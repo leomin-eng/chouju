@@ -11,6 +11,10 @@ Rails.application.routes.draw do
   end
   resources :checkup_results, only: [ :index ]
 
+  resources :appointments do
+    get :calendar, on: :collection
+  end
+
   namespace :admin do
     resources :users, only: %i[index show edit update destroy]
   end

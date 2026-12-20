@@ -1,0 +1,41 @@
+<%= form_with model: appointment do |f| %>
+  <% if appointment.errors.any? %>
+    <div class="error-messages">
+      <ul>
+        <% appointment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :scheduled_at %>
+    <%= f.datetime_field :scheduled_at %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :facility_name %>
+    <%= f.text_field :facility_name %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :status %>
+    <%= f.select :status, status_options %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :note %>
+    <%= f.text_area :note, rows: 4 %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "保存する" %>
+    <%= link_to "戻る", appointments_path %>
+  </div>
+<% end %>

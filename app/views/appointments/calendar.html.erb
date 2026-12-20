@@ -1,0 +1,40 @@
+<% provide(:title, "受診カレンダー") %>
+<h1>受診カレンダー</h1>
+
+<p>
+  <%= link_to "一覧で見る", appointments_path %>
+  <%= link_to "新しい予定を登録する", new_appointment_path %>
+</p>
+
+<div class="calendar-nav">
+  <%= link_to "◀ 前の月", calendar_appointments_path(month: @month.prev_month.strftime("%Y-%m")) %>
+  <strong><%= @month.strftime("%Y年%-m月") %></strong>
+  <%= link_to "次の月 ▶", calendar_appointments_path(month: @month.next_month.strftime("%Y-%m")) %>
+</div>
+
+<table class="calendar-table">
+  <thead>
+    <tr>
+      <% %w[日 月 火 水 木 金 土].each do |name| %>
+        <th><%= name %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% calendar_weeks(@month).each do |week| %>
+      <tr>
+        <% week.each do |day| %>
+          <td class="<%= calendar_day_class(day, @month) %>">
+            <div class="calendar-day-number"><%= day.day %></div>
+            <% Array(@appointments_by_date[day]).each do |appointment| %>
+              <%= link_to "#{l(appointment.scheduled_at, format: '%H:%M')} #{appointment.title}", appointment, class: "calendar-event" %>
+              <% unless appointment.planned? %>
+                <span><%= appointment.status_text %></span>
+              <% end %>
+            <% end %>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

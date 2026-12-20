@@ -256,3 +256,13 @@ body {
   align-items: flex-start;
   gap: 8px;
 }
+
+/* 受診計画カレンダー */
+.calendar-nav { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+.calendar-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.calendar-table th, .calendar-table td { border: 1px solid #cfdcd3; padding: 0.4rem; vertical-align: top; }
+.calendar-table td { height: 6rem; font-size: 0.85rem; }
+.calendar-day-number { font-weight: bold; margin-bottom: 0.2rem; }
+.calendar-other-month { background: #eef2ef; color: #8a9a90; }
+.calendar-today { background: #e3f3e8; }
+.calendar-event { display: block; margin-bottom: 0.2rem; }

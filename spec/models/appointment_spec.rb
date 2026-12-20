@@ -27,12 +27,12 @@ RSpec.describe Appointment, type: :model do
   end
 
   it "健診機関名が101文字なら無効" do
-    expect(build(:appointment, facility_name: "あ" * 101)).not_to be_valid
+    expect(build(:appointment, institution_name: "あ" * 101)).not_to be_valid
   end
 
   it "備考が1001文字なら無効、1000文字なら有効" do
-    expect(build(:appointment, note: "あ" * 1001)).not_to be_valid
-    expect(build(:appointment, note: "あ" * 1000)).to be_valid
+    expect(build(:appointment, notes: "あ" * 1001)).not_to be_valid
+    expect(build(:appointment, notes: "あ" * 1000)).to be_valid
   end
 
   it "状態が不正な値なら無効" do

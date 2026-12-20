@@ -98,9 +98,9 @@ appointments = [
 
 appointments.each do |data|
   Appointment.find_or_create_by!(user: general_user, title: data[:title], scheduled_at: data[:at]) do |a|
-    a.facility_name = data[:facility]
+    a.institution_name = data[:facility]
     a.status = data[:status]
-    a.note = "デモデータです。"
+    a.notes = "デモデータです。"
   end
 end
 

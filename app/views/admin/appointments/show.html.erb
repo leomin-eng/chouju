@@ -10,7 +10,7 @@
   <dt>予定日時</dt>
   <dd><%= l(@appointment.scheduled_at, format: "%Y/%m/%d %H:%M") %></dd>
   <dt>健診機関名</dt>
-  <dd><%= @appointment.facility_name.presence || "-" %></dd>
+  <dd><%= @appointment.institution_name.presence || "-" %></dd>
   <dt>状態</dt>
   <dd><%= @appointment.status_text %></dd>
 </dl>

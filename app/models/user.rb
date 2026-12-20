@@ -61,7 +61,11 @@ class User < ApplicationRecord
         recorded_at: (index + 1).days.ago
       )
     end
-    medical_checkups.create!(checkup_date: 30.days.ago.to_date, institution_name: "デモ健診センター", notes: "デモ用のデータです")
+    older = medical_checkups.create!(checkup_date: 60.days.ago.to_date, institution_name: "デモ健診センター", notes: "デモ用のデータです")
+    latest = medical_checkups.create!(checkup_date: 30.days.ago.to_date, institution_name: "デモ健診センター", notes: "デモ用のデータです")
+    older.checkup_results.create!(item_name: "LDLコレステロール", value: 148.0, unit: "mg/dL", judgement: "要再検査")
+    latest.checkup_results.create!(item_name: "LDLコレステロール", value: 128.5, unit: "mg/dL", judgement: "要経過観察")
+    latest.checkup_results.create!(item_name: "HbA1c", value: 5.6, unit: "%", judgement: "正常")
     appointments.create!(title: "年次健診", scheduled_at: 3.days.from_now.change(hour: 11), institution_name: "デモ健診センター")
   end
 

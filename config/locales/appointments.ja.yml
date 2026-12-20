@@ -6,9 +6,9 @@ ja:
       appointment:
         title: タイトル
         scheduled_at: 予定日時
-        facility_name: 健診機関名
+        institution_name: 医療機関名
         status: 状態
-        note: 備考
+        notes: 備考
         statuses:
           planned: 予定
           completed: 受診済み

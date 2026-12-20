@@ -1,10 +1,10 @@
 class GuestSessionsController < ApplicationController
   def create
-    sign_in_as(User.guest, "ゲストユーザーとしてログインしました。")
+    sign_in_as(User.create_guest!, "ゲストユーザーとしてログインしました。")
   end
 
   def create_admin
-    sign_in_as(User.guest_admin, "ゲスト管理者としてログインしました。")
+    sign_in_as(User.create_guest_admin!, "ゲスト管理者としてログインしました。")
   end
 
   private

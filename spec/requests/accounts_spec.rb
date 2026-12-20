@@ -100,7 +100,9 @@ RSpec.describe "アカウント", type: :request do
   end
 
   describe "ゲストの場合" do
-    before { sign_in User.guest }
+    let(:guest) { User.create_guest! }
+
+    before { sign_in guest }
 
     it "詳細は表示できる" do
       get account_path
@@ -114,7 +116,6 @@ RSpec.describe "アカウント", type: :request do
     end
 
     it "更新できない" do
-      guest = User.guest
       original_name = guest.name
       patch account_path, params: { user: { name: "変更", current_password: "x" } }
       expect(response).to redirect_to(account_path)

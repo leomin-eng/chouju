@@ -8,7 +8,13 @@
   <dd><%= @user.email %></dd>
 </dl>
 
+<% if current_user.guest? %>
+  <p>ゲストアカウントはデモ用のため、情報の変更はできません。</p>
+<% end %>
+
 <p>
-  <%= link_to "編集する", edit_account_path %>
+  <% unless current_user.guest? %>
+    <%= link_to "編集する", edit_account_path %>
+  <% end %>
   <%= link_to "戻る", health_records_path %>
 </p>

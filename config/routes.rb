@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   root "home#index"
-  devise_for :users
+  devise_for :users, controllers: { sessions: "users/sessions", registrations: "users/registrations" }
     devise_scope :user do
     post "guest_sign_in", to: "guest_sessions#create", as: :guest_sign_in
     post "guest_admin_sign_in", to: "guest_sessions#create_admin", as: :guest_admin_sign_in

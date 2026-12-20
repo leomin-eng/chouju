@@ -74,16 +74,23 @@ RSpec.describe "管理者による業務データ管理", type: :request do
   end
 
   describe "ゲスト管理者の場合" do
-    let(:guest_admin) { User.guest_admin }
-    let!(:guest_user) { User.guest }
-    let!(:guest_record) { create(:health_record, user: guest_user) }
+    let(:guest_admin) { User.create_guest_admin! }
+    let(:demo_user) { User.guests.find_by!(guest_token: guest_admin.guest_token, admin: false) }
+    let(:other_guest) { User.create_guest! }
 
     before { sign_in guest_admin }
 
-    it "ゲストのデータだけ表示され、実ユーザーのデータは出ない" do
+    it "自分のセッションのデモデータだけが表示され、実ユーザーのデータは出ない" do
+      demo_record = demo_user.health_records.first
       get admin_health_records_path
-      expect(response.body).to include(%(href="/admin/health_records/#{guest_record.id}"))
+      expect(response.body).to include(%(href="/admin/health_records/#{demo_record.id}"))
       expect(response.body).not_to include(%(href="/admin/health_records/#{record.id}"))
+    end
+
+    it "ほかのゲストのデータは表示されない" do
+      other_record = other_guest.health_records.first
+      get admin_health_records_path
+      expect(response.body).not_to include(%(href="/admin/health_records/#{other_record.id}"))
     end
 
     it "実ユーザーのデータの詳細は見られない" do
@@ -92,7 +99,8 @@ RSpec.describe "管理者による業務データ管理", type: :request do
     end
 
     it "削除はできない" do
-      expect { delete admin_health_record_path(guest_record) }.not_to change(HealthRecord, :count)
+      target = demo_user.health_records.first
+      expect { delete admin_health_record_path(target) }.not_to change(HealthRecord, :count)
       expect(response).to redirect_to(admin_users_path)
     end
   end

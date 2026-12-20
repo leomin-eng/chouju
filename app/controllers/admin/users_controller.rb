@@ -3,7 +3,7 @@ module Admin
     before_action :set_user, only: %i[show edit update destroy]
     before_action :reject_guest_operation, only: %i[edit update destroy]
     def index
-      @users = User.order(:id)
+      @users = visible_users.order(:id)
     end
 
     def show; end
@@ -30,7 +30,7 @@ module Admin
     private
 
     def set_user
-      @user = User.find(params[:id])
+      @user = visible_users.find(params[:id])
     end
 
     def reject_guest_operation

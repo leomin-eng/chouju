@@ -9,7 +9,8 @@ RSpec.describe "ゲストログイン", type: :request do
       guest = User.guests.last
       expect(guest).not_to be_admin
       expect(guest.health_records.count).to eq 3
-      expect(guest.medical_checkups.count).to eq 1
+      expect(guest.medical_checkups.count).to eq 2
+      expect(CheckupResult.where(medical_checkup: guest.medical_checkups).count).to eq 3
       expect(guest.appointments.count).to eq 1
     end
 

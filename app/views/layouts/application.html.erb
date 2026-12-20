@@ -35,6 +35,8 @@
           <%= link_to "管理画面", admin_users_path %>
         <% end %>
 
+        <%= link_to "アカウント", account_path %>
+
         <span class="site-user"><%= current_user.name %>さん</span>
           <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-button" %>
         <% else %>

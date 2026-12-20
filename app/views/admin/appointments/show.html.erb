@@ -17,5 +17,9 @@
 
 <p>
   <%= link_to "一覧に戻る", admin_appointments_path %>
-  <%= button_to "削除", admin_appointment_path(@appointment), method: :delete, form: { data: { turbo_confirm: "この受診予定を削除しますか?" } } %>
+  <% if current_user.guest? %>
+    <span>ゲスト管理者は閲覧のみ可能です(削除はできません)。</span>
+  <% else %>
+    <%= button_to "削除", admin_appointment_path(@appointment), method: :delete, form: { data: { turbo_confirm: "この受診予定を削除しますか?" } } %>
+  <% end %>
 </p>

@@ -65,14 +65,14 @@ GitHub Actionsでは一時的なPostgreSQL 18サービスを起動し、テス�
 
 ## 卒業制作の判定表
 
-判定は「実装済み」「未実装」「未検証」の3種類です。「実装済み」は、実際の画面とテストで確認できたものだけに付けています。最終更新日: 2026-12-16。
+判定は「実装済み」「未実装」「未検証」の3種類です。「実装済み」は、実際の画面とテストで確認できたものだけに付けています。最終更新日: 2026-12-20。
 
 ### 卒業制作チェックシート(9要件)
 
 | 区分 | 要件 | 判定 | 根拠 | 備考 |
 | 開発 | Ruby on Railsを使ったアプリケーションであること | 実装済み | Rails 8.1.4.1。`Gemfile` | |
 | 開発 | トップページを作成すること | 実装済み | `home#index`、`spec/requests/home_spec.rb` | |
-| 開発 | トップページでサービスの概要やコンセプト、機能の説明がなされていること | 実装済み | `app/views/home/index.html.erb` | 説明に「受診計画」を載せているが、機能は未実装(残課題を参照) |
+| 開発 | トップページでサービスの概要やコンセプト、機能の説明がなされていること | 実装済み | `app/views/home/index.html.erb` | 説明に載せている「受診計画」は実装済み(`spec/requests/appointments_spec.rb`) |
 | 開発 | モデルとデータベースに適切なバリデーションが組まれていること | 実装済み | `spec/models`のModel Spec、`spec/requests`の失敗系テスト。DBは`null: false`と外部キー制約 | |
 | 画面遷移 | 初めてアプリケーションにアクセスした際、トップページを表示させること | 実装済み | ルートが`home#index`。`home_spec.rb` | |
 | 画面遷移 | ログイン後、コンテンツの利用を開始するのに相応しい画面に遷移させること | 実装済み | `user_sessions_spec.rb`、`guest_sessions_spec.rb`(一般は健康記録、管理者はユーザー管理へ) | |
@@ -84,11 +84,11 @@ GitHub Actionsでは一時的なPostgreSQL 18サービスを起動し、テス�
 
 | # | 機能 | 優先度 | 判定 | 根拠・備考 |
 | --- | --- | --- | --- | --- |
-| 1 | BMI表示機能 | 低 | 未実装 | Issue #19 |
-| 2 | ヘルスケアデータ管理機能 | 低 | 実装済み(一部) | 健康記録のCRUD(`health_records_spec.rb`)。BMI値は未実装 |
+| 1 | BMI表示機能 | 低 | 実装済み | `HealthRecord#bmi`(`spec/models/health_record_spec.rb`、`spec/requests/health_records_spec.rb`)。本番で確認済み(2026-12-20) |
+| 2 | ヘルスケアデータ管理機能 | 低 | 実装済み | 健康記録のCRUD(`health_records_spec.rb`)。BMIも身長・体重から計算して表示 |
 | 3 | 各種健診等データの保存閲覧機能 | 中 | 実装済み | 健診と検査項目のCRUD、検査項目ごとの比較(`medical_checkups_spec.rb`、`checkup_results_spec.rb`) |
 | 4 | AIによる診断機能 | 低 | 未実装 | Issue #21 |
-| 5 | 健康診断の受診計画作成機能 | 中 | 未実装 | Issue #18 |
+| 5 | 健康診断の受診計画作成機能 | 中 | 実装済み | 受診予定のCRUDとカレンダー表示(`spec/requests/appointments_spec.rb`、`spec/requests/appointment_calendar_spec.rb`)。本番で確認済み(2026-12-20) |
 | 6 | メール通知機能 | 低 | 未実装 | Issue #20 |
 | 7 | トップページ表示機能 | 高 | 実装済み | `home_spec.rb` |
 | 8 | アカウント登録・ログイン機能 | 高 | 実装済み | Devise。`user_registrations_spec.rb`、`user_sessions_spec.rb` |
@@ -136,6 +136,5 @@ bin/rails db:seed
 
 ## 残課題
 
-- 未実装の機能: BMI(#19)、受診計画(#18)、メール通知(#20)、AI分析(#21)、アカウント詳細・編集(#24)、管理者による業務データ管理(#25)
-- トップページの説明に「受診計画」を載せているが、機能は未実装。実装するか、説明を直す。
+- 未実装の機能: メール通知(#20)、AI分析(#21)、アカウント詳細・編集(#24)、管理者による業務データ管理(#25)
 - System Specは未作成。現在はModel SpecとRequest Specで確認している。

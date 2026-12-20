@@ -56,4 +56,31 @@ RSpec.describe HealthRecord, type: :model do
     recent = create(:health_record, user: user, recorded_at: 1.day.ago)
     expect(user.health_records.recent_first).to eq([ recent, old ])
   end
+
+  describe "#bmi" do
+    it "身長と体重からBMIを小数第1位まで計算する" do
+      record = build(:health_record, height: 170, weight: 65)
+      expect(record.bmi).to eq 22.5
+    end
+
+    it "身長が未入力ならnilを返す" do
+      record = build(:health_record, height: nil, weight: 65)
+      expect(record.bmi).to be_nil
+    end
+
+    it "体重が未入力ならnilを返す" do
+      record = build(:health_record, height: 170, weight: nil)
+      expect(record.bmi).to be_nil
+    end
+
+    it "身長が0でも異常終了せずnilを返す" do
+      record = build(:health_record, height: 0, weight: 65)
+      expect(record.bmi).to be_nil
+    end
+
+    it "体重が0ならnilを返す" do
+      record = build(:health_record, height: 170, weight: 0)
+      expect(record.bmi).to be_nil
+    end
+  end
 end

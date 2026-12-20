@@ -19,6 +19,14 @@ class HealthRecord < ApplicationRecord
 
   scope :recent_first, -> { order(recorded_at: :desc, id: :desc) }
 
+  # BMI = 体重(kg) ÷ 身長(m)の2乗。値が足りない・0以下のときは nil
+  def bmi
+    return if height.blank? || weight.blank?
+    return unless height.positive? && weight.positive?
+
+    (weight.to_d / (height.to_d / 100)**2).round(1)
+  end
+
   private
 
   def recorded_at_not_in_future

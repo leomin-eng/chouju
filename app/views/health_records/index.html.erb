@@ -12,6 +12,7 @@
         <th>測定日時</th>
         <th>身長</th>
         <th>体重</th>
+        <th>BMI</th>
         <th>体脂肪率</th>
         <th>最高血圧</th>
         <th>最低血圧</th>
@@ -25,6 +26,7 @@
           <td><%= display_recorded_at(record.recorded_at) %></td>
           <td><%= display_value(record.height, " cm") %></td>
           <td><%= display_value(record.weight, " kg") %></td>
+          <td><%= display_value(record.bmi) %></td>
           <td><%= display_value(record.body_fat_percentage, " %") %></td>
           <td><%= display_value(record.blood_pressure_systolic) %></td>
           <td><%= display_value(record.blood_pressure_diastolic) %></td>

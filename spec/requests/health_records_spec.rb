@@ -44,6 +44,34 @@ RSpec.describe "健康記録", type: :request do
       expect(response.body.index("61.5")).to be < response.body.index("60.5")
     end
 
+    it "BMIが表示される" do
+      create(:health_record, user: user, height: 170, weight: 65, recorded_at: 1.day.ago)
+
+      get health_records_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("<td>22.5</td>")
+    end
+
+    it "身長が未入力でもBMI欄は「-」で表示され、エラーにならない" do
+      create(:health_record, user: user, height: nil, weight: 65, recorded_at: 1.day.ago)
+
+      get health_records_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("22.5")
+    end
+
+    it "詳細画面にもBMIが表示される" do
+      record = create(:health_record, user: user, height: 170, weight: 65, recorded_at: 1.day.ago)
+
+      get health_record_path(record)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("<dt>BMI</dt>")
+      expect(response.body).to include("<dd>22.5</dd>")
+    end
+
     it "10件ずつ表示される" do
       11.times { |i| create(:health_record, user: user, recorded_at: (i + 1).days.ago) }
 

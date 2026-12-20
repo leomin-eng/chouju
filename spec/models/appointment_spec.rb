@@ -66,7 +66,7 @@ RSpec.describe Appointment, type: :model do
       later = create(:appointment, scheduled_at: Time.zone.local(2027, 2, 1, 10, 0))
       earlier = create(:appointment, scheduled_at: Time.zone.local(2027, 1, 1, 10, 0))
 
-      expect(Appointment.upcoming_first.to_a).to eq [ earlier, later ]
+      expect(Appointment.where(id: [ earlier.id, later.id ]).upcoming_first.to_a).to eq [ earlier, later ]
     end
   end
 end

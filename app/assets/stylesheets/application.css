@@ -285,9 +285,9 @@ body {
 
 /* エラー時の囲みが幅を縮めないようにし、入力欄の枠を赤くする(#55) */
 .field_with_errors { display: contents; }
-.field_with_errors input,
-.field_with_errors select,
-.field_with_errors textarea { border-color: #c0392b; }
+.form-field .field_with_errors input,
+.form-field .field_with_errors select,
+.form-field .field_with_errors textarea { border-color: #c0392b; }
 
 /* 詳細画面の下部リンクと注意書きの間隔(#55) */
 .detail-actions {

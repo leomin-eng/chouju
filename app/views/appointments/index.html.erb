@@ -1,0 +1,40 @@
+<% provide(:title, "受診計画一覧") %>
+<h1>受診計画</h1>
+
+<p>
+  <%= link_to "新しい予定を登録する", new_appointment_path %>
+  <%= link_to "カレンダーで見る", calendar_appointments_path %>
+</p>
+
+<% if @appointments.empty? %>
+  <p>まだ予定がありません。</p>
+<% else %>
+  <table class="record-table">
+    <thead>
+      <tr>
+        <th>予定日時</th>
+        <th>タイトル</th>
+        <th>健診機関名</th>
+        <th>状態</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @appointments.each do |appointment| %>
+        <tr>
+          <td><%= l(appointment.scheduled_at, format: "%Y/%m/%d %H:%M") %></td>
+          <td><%= appointment.title %></td>
+          <td><%= appointment.facility_name.presence || "-" %></td>
+          <td><%= appointment.status_text %></td>
+          <td>
+            <%= link_to "詳細", appointment %>
+            <%= link_to "編集", edit_appointment_path(appointment) %>
+            <%= button_to "削除", appointment, method: :delete, form: { data: { turbo_confirm: "この予定を削除しますか?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @appointments %>
+<% end %>

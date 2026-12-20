@@ -1,0 +1,21 @@
+<% provide(:title, "受診予定の詳細") %>
+<h1>受診予定の詳細</h1>
+
+<dl class="record-detail">
+  <dt>タイトル</dt>
+  <dd><%= @appointment.title %></dd>
+  <dt>予定日時</dt>
+  <dd><%= l(@appointment.scheduled_at, format: "%Y/%m/%d %H:%M") %></dd>
+  <dt>健診機関名</dt>
+  <dd><%= @appointment.facility_name.presence || "-" %></dd>
+  <dt>状態</dt>
+  <dd><%= @appointment.status_text %></dd>
+  <dt>備考</dt>
+  <dd><%= @appointment.note.present? ? simple_format(@appointment.note) : "-" %></dd>
+</dl>
+
+<p>
+  <%= link_to "編集する", edit_appointment_path(@appointment) %>
+  <%= link_to "一覧に戻る", appointments_path %>
+  <%= link_to "カレンダーで見る", calendar_appointments_path(month: @appointment.scheduled_at.strftime("%Y-%m")) %>
+</p>

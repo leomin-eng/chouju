@@ -10,9 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_101713) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_014353) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "appointments", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "title", limit: 100, null: false
+    t.datetime "scheduled_at", null: false
+    t.string "facility_name", limit: 100
+    t.integer "status", default: 0, null: false
+    t.text "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "scheduled_at"], name: "index_appointments_on_user_id_and_scheduled_at"
+    t.index ["user_id"], name: "index_appointments_on_user_id"
+    t.check_constraint "status = ANY (ARRAY[0, 1, 2])", name: "appointments_status_range"
+  end
 
   create_table "checkup_results", force: :cascade do |t|
     t.bigint "medical_checkup_id", null: false
@@ -69,6 +83,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_101713) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "appointments", "users"
   add_foreign_key "checkup_results", "medical_checkups"
   add_foreign_key "health_records", "users"
   add_foreign_key "medical_checkups", "users"

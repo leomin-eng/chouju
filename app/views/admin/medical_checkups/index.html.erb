@@ -1,0 +1,26 @@
+<% provide(:title, "健診情報管理") %>
+<%= render "admin/menu" %>
+<h1>健診情報管理</h1>
+
+<% if @medical_checkups.empty? %>
+  <p>健診情報がありません。</p>
+<% else %>
+  <table class="admin-table">
+    <thead>
+      <tr><th>ID</th><th>ユーザー</th><th>健診日</th><th>健診機関</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @medical_checkups.each do |checkup| %>
+        <tr>
+          <td><%= checkup.id %></td>
+          <td><%= checkup.user.name_for(current_user) %></td>
+          <td><%= l(checkup.checkup_date, format: "%Y/%m/%d") %></td>
+          <td><%= checkup.institution_name.presence || "-" %></td>
+          <td><%= link_to "詳細", admin_medical_checkup_path(checkup) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @medical_checkups %>
+<% end %>

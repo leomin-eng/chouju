@@ -266,3 +266,6 @@ body {
 .calendar-other-month { background: #eef2ef; color: #8a9a90; }
 .calendar-today { background: #e3f3e8; }
 .calendar-event { display: block; margin-bottom: 0.2rem; }
+
+/* 管理画面メニュー */
+.admin-menu { display: flex; gap: 1rem; margin-bottom: 1rem; }

@@ -1,0 +1,27 @@
+<% provide(:title, "受診計画管理") %>
+<%= render "admin/menu" %>
+<h1>受診計画管理</h1>
+
+<% if @appointments.empty? %>
+  <p>受診予定がありません。</p>
+<% else %>
+  <table class="admin-table">
+    <thead>
+      <tr><th>ID</th><th>ユーザー</th><th>予定日時</th><th>タイトル</th><th>状態</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @appointments.each do |appointment| %>
+        <tr>
+          <td><%= appointment.id %></td>
+          <td><%= appointment.user.name_for(current_user) %></td>
+          <td><%= l(appointment.scheduled_at, format: "%Y/%m/%d %H:%M") %></td>
+          <td><%= appointment.title %></td>
+          <td><%= appointment.status_text %></td>
+          <td><%= link_to "詳細", admin_appointment_path(appointment) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= paginate @appointments %>
+<% end %>

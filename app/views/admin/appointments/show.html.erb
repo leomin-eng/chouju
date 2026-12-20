@@ -1,0 +1,21 @@
+<% provide(:title, "受診予定の詳細(管理)") %>
+<%= render "admin/menu" %>
+<h1>受診予定の詳細</h1>
+
+<dl class="record-detail">
+  <dt>ユーザー</dt>
+  <dd><%= @appointment.user.name_for(current_user) %></dd>
+  <dt>タイトル</dt>
+  <dd><%= @appointment.title %></dd>
+  <dt>予定日時</dt>
+  <dd><%= l(@appointment.scheduled_at, format: "%Y/%m/%d %H:%M") %></dd>
+  <dt>健診機関名</dt>
+  <dd><%= @appointment.facility_name.presence || "-" %></dd>
+  <dt>状態</dt>
+  <dd><%= @appointment.status_text %></dd>
+</dl>
+
+<p>
+  <%= link_to "一覧に戻る", admin_appointments_path %>
+  <%= button_to "削除", admin_appointment_path(@appointment), method: :delete, form: { data: { turbo_confirm: "この受診予定を削除しますか?" } } %>
+</p>

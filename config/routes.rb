@@ -19,6 +19,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :users, only: %i[index show edit update destroy]
+    resources :health_records, only: %i[index show destroy]
+    resources :medical_checkups, only: %i[index show destroy]
+    resources :appointments, only: %i[index show destroy]
   end
 
 

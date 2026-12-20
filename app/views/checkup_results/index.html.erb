@@ -17,28 +17,18 @@
   <% if @checkup_results.empty? %>
     <p>この項目の検査結果はありません。</p>
   <% else %>
-    <table class="record-table">
-      <thead>
-        <tr>
-          <th>健診日</th>
-          <th>機関名</th>
-          <th>測定値</th>
-          <th>単位</th>
-          <th>判定</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @checkup_results.each do |result| %>
-          <tr>
-            <td><%= link_to l(result.medical_checkup.checkup_date, format: "%Y/%m/%d"), medical_checkup_path(result.medical_checkup) %></td>
-            <td><%= result.medical_checkup.institution_name %></td>
-            <td><%= number_with_precision(result.value, precision: 2, strip_insignificant_zeros: true) %></td>
-            <td><%= result.unit.presence || "-" %></td>
-            <td><%= result.judgement.presence || "-" %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+    <% if @unit_series.size > 1 %>
+      <p>単位が異なる値が含まれるため、単位ごとに分けて表示しています(単位の換算はしません)。</p>
+    <% end %>
+    <% @unit_series.each_value do |results| %>
+      <h3>単位:<%= results.first.unit %>(<%= results.size %>件)</h3>
+      <%= render "results_table", results: results %>
+    <% end %>
+    <% if @unit_unknown.any? %>
+      <h3>単位が未入力のため比較できない記録(<%= @unit_unknown.size %>件)</h3>
+      <p>単位が分からない値は、他の記録と同じ単位とみなさず、別に表示しています。</p>
+      <%= render "results_table", results: @unit_unknown %>
+    <% end %>
   <% end %>
 <% end %>
 

@@ -12,6 +12,7 @@ class CheckupResultsController < ApplicationController
                                    .includes(:medical_checkup)
                                    .where(item_name: @item_name)
                                    .order("medical_checkups.checkup_date", "checkup_results.id")
+    @unit_series, @unit_unknown = CheckupResult.split_by_unit(@checkup_results)
   end
 
   def new

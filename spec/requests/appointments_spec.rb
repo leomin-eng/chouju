@@ -7,7 +7,7 @@ RSpec.describe "受診予定", type: :request do
     {
       appointment: {
         title: "年次健診", scheduled_at: "2027-01-15T10:00",
-        facility_name: "ChouJuクリニック", status: "planned", note: "空腹で行く"
+        institution_name: "ChouJuクリニック", status: "planned", notes: "空腹で行く"
       }
     }
   end

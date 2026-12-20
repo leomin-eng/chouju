@@ -62,7 +62,7 @@ class User < ApplicationRecord
       )
     end
     medical_checkups.create!(checkup_date: 30.days.ago.to_date, institution_name: "デモ健診センター", notes: "デモ用のデータです")
-    appointments.create!(title: "年次健診", scheduled_at: 3.days.from_now.change(hour: 11), facility_name: "デモ健診センター")
+    appointments.create!(title: "年次健診", scheduled_at: 3.days.from_now.change(hour: 11), institution_name: "デモ健診センター")
   end
 
   # ゲストのログアウト時に、同じ目印で作ったアカウントとデータをすべて削除する

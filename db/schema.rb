@@ -10,17 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_031919) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_054053) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "appointments", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.string "title", limit: 100, null: false
+    t.string "title", limit: 255, null: false
     t.datetime "scheduled_at", null: false
-    t.string "facility_name", limit: 100
+    t.string "institution_name", limit: 255, null: false
     t.integer "status", default: 0, null: false
-    t.text "note"
+    t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id", "scheduled_at"], name: "index_appointments_on_user_id_and_scheduled_at"
@@ -30,10 +30,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_031919) do
 
   create_table "checkup_results", force: :cascade do |t|
     t.bigint "medical_checkup_id", null: false
-    t.string "item_name", null: false
-    t.decimal "value", precision: 10, scale: 2, null: false
-    t.string "unit"
-    t.string "judgement"
+    t.string "item_name", limit: 255, null: false
+    t.decimal "value", precision: 8, scale: 2, null: false
+    t.string "unit", limit: 255
+    t.string "judgement", limit: 255
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["medical_checkup_id", "item_name"], name: "index_checkup_results_on_medical_checkup_id_and_item_name"
@@ -42,12 +42,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_031919) do
 
   create_table "health_records", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.decimal "height", precision: 4, scale: 1
-    t.decimal "weight", precision: 4, scale: 1
+    t.decimal "height", precision: 5, scale: 1
+    t.decimal "weight", precision: 5, scale: 1
     t.decimal "body_fat_percentage", precision: 4, scale: 1
     t.integer "blood_pressure_systolic"
     t.integer "blood_pressure_diastolic"
-    t.decimal "sleep_hours", precision: 3, scale: 1
+    t.decimal "sleep_hours", precision: 4, scale: 1
     t.datetime "recorded_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -64,7 +64,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_031919) do
   create_table "medical_checkups", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.date "checkup_date", null: false
-    t.string "institution_name", null: false
+    t.string "institution_name", limit: 255, null: false
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

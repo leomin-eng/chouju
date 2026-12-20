@@ -51,7 +51,7 @@ class AppointmentsController < ApplicationController
   end
 
   def appointment_params
-    params.require(:appointment).permit(:title, :scheduled_at, :facility_name, :status, :note)
+    params.require(:appointment).permit(:title, :scheduled_at, :institution_name, :status, :notes)
   end
 
   def parse_month(value)

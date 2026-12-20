@@ -24,7 +24,7 @@
         <tr>
           <td><%= l(appointment.scheduled_at, format: "%Y/%m/%d %H:%M") %></td>
           <td><%= appointment.title %></td>
-          <td><%= appointment.facility_name.presence || "-" %></td>
+          <td><%= appointment.institution_name.presence || "-" %></td>
           <td><%= appointment.status_text %></td>
           <td>
             <%= link_to "詳細", appointment %>

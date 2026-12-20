@@ -1,0 +1,35 @@
+<% provide(:title, "アカウントの編集") %>
+<h1>アカウントの編集</h1>
+
+<%= form_with model: @user, url: account_path, method: :patch do |f| %>
+  <% if @user.errors.any? %>
+    <div class="error-messages">
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+  </div>
+
+  <div class="form-field">
+    <%= f.label :current_password %>
+    <%= f.password_field :current_password, autocomplete: "current-password" %>
+    <p>変更の確認のため、現在のパスワードを入力してください。</p>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "保存する" %>
+    <%= link_to "戻る", account_path %>
+  </div>
+<% end %>

@@ -11,6 +11,8 @@ Rails.application.routes.draw do
   end
   resources :checkup_results, only: [ :index ]
 
+  resource :account, only: %i[show edit update]
+
   resources :appointments do
     get :calendar, on: :collection
   end

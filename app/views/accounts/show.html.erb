@@ -1,0 +1,14 @@
+<% provide(:title, "アカウント") %>
+<h1>アカウント</h1>
+
+<dl class="record-detail">
+  <dt>名前</dt>
+  <dd><%= @user.name %></dd>
+  <dt>メールアドレス</dt>
+  <dd><%= @user.email %></dd>
+</dl>
+
+<p>
+  <%= link_to "編集する", edit_account_path %>
+  <%= link_to "戻る", health_records_path %>
+</p>

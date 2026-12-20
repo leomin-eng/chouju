@@ -1,0 +1,19 @@
+<% provide(:title, "健診情報の詳細(管理)") %>
+<%= render "admin/menu" %>
+<h1>健診情報の詳細</h1>
+
+<dl class="record-detail">
+  <dt>ユーザー</dt>
+  <dd><%= @medical_checkup.user.name_for(current_user) %></dd>
+  <dt>健診日</dt>
+  <dd><%= l(@medical_checkup.checkup_date, format: "%Y/%m/%d") %></dd>
+  <dt>健診機関</dt>
+  <dd><%= @medical_checkup.institution_name.presence || "-" %></dd>
+  <dt>検査結果の件数</dt>
+  <dd><%= @medical_checkup.checkup_results.size %>件</dd>
+</dl>
+
+<p>
+  <%= link_to "一覧に戻る", admin_medical_checkups_path %>
+  <%= button_to "削除", admin_medical_checkup_path(@medical_checkup), method: :delete, form: { data: { turbo_confirm: "この健診情報と検査結果を削除しますか?" } } %>
+</p>

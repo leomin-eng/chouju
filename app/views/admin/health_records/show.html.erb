@@ -1,0 +1,21 @@
+<% provide(:title, "健康記録の詳細(管理)") %>
+<%= render "admin/menu" %>
+<h1>健康記録の詳細</h1>
+
+<dl class="record-detail">
+  <dt>ユーザー</dt>
+  <dd><%= @health_record.user.name_for(current_user) %></dd>
+  <dt>測定日時</dt>
+  <dd><%= l(@health_record.recorded_at, format: "%Y/%m/%d %H:%M") %></dd>
+  <dt>身長</dt>
+  <dd><%= display_value(@health_record.height, " cm") %></dd>
+  <dt>体重</dt>
+  <dd><%= display_value(@health_record.weight, " kg") %></dd>
+  <dt>BMI</dt>
+  <dd><%= display_value(@health_record.bmi) %></dd>
+</dl>
+
+<p>
+  <%= link_to "一覧に戻る", admin_health_records_path %>
+  <%= button_to "削除", admin_health_record_path(@health_record), method: :delete, form: { data: { turbo_confirm: "この健康記録を削除しますか?" } } %>
+</p>

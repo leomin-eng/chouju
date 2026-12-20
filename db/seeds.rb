@@ -85,3 +85,23 @@ puts "ユーザー: #{User.count}件"
 puts "健康記録: #{HealthRecord.count}件"
 puts "健診: #{MedicalCheckup.count}件"
 puts "検査結果: #{CheckupResult.count}件"
+
+# 受診予定(5件以上。日付は固定にして、再実行しても重複しない)
+appointments = [
+  { title: "年次健診", at: Time.zone.local(2026, 12, 28, 9, 0), facility: "みどり総合病院", status: :planned },
+  { title: "歯科検診", at: Time.zone.local(2027, 1, 12, 14, 30), facility: "さくら歯科クリニック", status: :planned },
+  { title: "眼科受診", at: Time.zone.local(2027, 2, 3, 10, 0), facility: "ひかり眼科", status: :planned },
+  { title: "内科の再検査", at: Time.zone.local(2026, 11, 20, 11, 0), facility: "みどり総合病院", status: :completed },
+  { title: "整形外科の診察", at: Time.zone.local(2026, 10, 5, 16, 0), facility: "あおぞら整形外科", status: :cancelled },
+  { title: "予防接種", at: Time.zone.local(2027, 3, 8, 15, 0), facility: "さくら健診センター", status: :planned }
+]
+
+appointments.each do |data|
+  Appointment.find_or_create_by!(user: general_user, title: data[:title], scheduled_at: data[:at]) do |a|
+    a.facility_name = data[:facility]
+    a.status = data[:status]
+    a.note = "デモデータです。"
+  end
+end
+
+puts "受診予定: #{Appointment.count}件"

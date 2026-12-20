@@ -15,7 +15,7 @@
   <dd><%= display_value(@health_record.bmi) %></dd>
 </dl>
 
-<p>
+<p class="detail-actions">
   <%= link_to "一覧に戻る", admin_health_records_path %>
   <% if current_user.guest? %>
     <span>ゲスト管理者は閲覧のみ可能です(削除はできません)。</span>

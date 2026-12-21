@@ -43,7 +43,7 @@ RSpec.describe "検査結果の単位別表示", type: :request do
     unknown = add_result(user, Date.new(2026, 2, 10), 99.9, "")
     body = show_item
     expect(body.scan('class="record-table"').size).to eq 2
-    expect(body).to match(/単位が未入力のため比較できない記録[(（]1件[)）]/)
+    expect(body).to match(/単位が未入力または不明のため比較できない記録[(（]1件[)）]/)
     expect(unknown.reload.unit).to eq ""
   end
 
@@ -51,7 +51,7 @@ RSpec.describe "検査結果の単位別表示", type: :request do
     add_result(user, Date.new(2026, 1, 10), 110.5, "")
     body = show_item
     expect(response).to have_http_status(:ok)
-    expect(body).to match(/単位が未入力のため比較できない記録[(（]1件[)）]/)
+    expect(body).to match(/単位が未入力または不明のため比較できない記録[(（]1件[)）]/)
     expect(body).not_to match(/単位[:：]/)
   end
 

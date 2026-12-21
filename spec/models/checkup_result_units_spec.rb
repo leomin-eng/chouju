@@ -30,9 +30,9 @@ RSpec.describe CheckupResult, "の単位の扱い", type: :model do
       c = build_result("mmol/L")
       d = build_result("")
       known, unknown = CheckupResult.split_by_unit([ a, b, c, d ])
-      expect(known.keys).to contain_exactly("mg/dl", "mmol/l")
-      expect(known["mg/dl"]).to eq [ a, b ]
-      expect(known["mmol/l"]).to eq [ c ]
+      expect(known.keys).to contain_exactly("mg/dL", "mmol/L")
+      expect(known["mg/dL"]).to eq [ a, b ]
+      expect(known["mmol/L"]).to eq [ c ]
       expect(unknown).to eq [ d ]
       expect(b.unit).to eq "mg/dl"
       expect(d.unit).to eq ""

@@ -25,7 +25,7 @@
       <%= render "results_table", results: results %>
     <% end %>
     <% if @unit_unknown.any? %>
-      <h3>単位が未入力のため比較できない記録(<%= @unit_unknown.size %>件)</h3>
+      <h3>単位が未入力または不明のため比較できない記録(<%= @unit_unknown.size %>件)</h3>
       <p>単位が分からない値は、他の記録と同じ単位とみなさず、別に表示しています。</p>
       <%= render "results_table", results: @unit_unknown %>
     <% end %>

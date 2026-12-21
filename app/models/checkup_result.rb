@@ -12,9 +12,18 @@ class CheckupResult < ApplicationRecord
   validates :unit, length: { maximum: 20 }
   validates :judgement, inclusion: { in: JUDGEMENTS }, allow_blank: true
 
-  # 単位の表記ゆれ(大文字小文字・空白)をそろえた比較用のキー。単位が空なら nil(比較できない)。
+  # 合意できる同値表記(表記ゆれだけの違い)。ここに載せた表記だけを同じ単位として扱う。
+  UNIT_EQUIVALENTS = { "mg/dl" => "mg/dL", "g/dl" => "g/dL", "mmol/l" => "mmol/L" }.freeze
+  # 単位が分からないと明示する値。未入力と同じく、比較不能として別にする。
+  UNKNOWN_UNITS = %w[不明 - － ー ― − ? ？ unknown n/a].freeze
+
+  # 比較用のキー。空白だけ除き、大文字小文字は区別する(mmol と Mmol など意味が変わる単位があるため)。
+  # 未入力・不明の単位は nil(比較できない)。
   def unit_key
-    unit.to_s.gsub(/\s+/, "").downcase.presence
+    normalized = unit.to_s.gsub(/[[:space:]]+/, "")
+    return nil if normalized.empty? || UNKNOWN_UNITS.include?(normalized.downcase)
+
+    UNIT_EQUIVALENTS.fetch(normalized, normalized)
   end
 
   def unit_known?

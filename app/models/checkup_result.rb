@@ -20,7 +20,7 @@ class CheckupResult < ApplicationRecord
   # 比較用のキー。空白だけ除き、大文字小文字は区別する(mmol と Mmol など意味が変わる単位があるため)。
   # 未入力・不明の単位は nil(比較できない)。
   def unit_key
-    normalized = unit.to_s.gsub(/[[:space:]]+/, "")
+    normalized = unit.to_s.gsub(/[[:space:]]+/, " ").strip
     return nil if normalized.empty? || UNKNOWN_UNITS.include?(normalized.downcase)
 
     UNIT_EQUIVALENTS.fetch(normalized, normalized)

@@ -76,7 +76,7 @@ GitHub Actionsでは一時的なPostgreSQL 18サービスを起動し、テス�
 | 開発 | モデルとデータベースに適切なバリデーションが組まれていること | 実装済み | `spec/models`のModel Spec、`spec/requests`の失敗系テスト。DBは`null: false`と外部キー制約 | |
 | 画面遷移 | 初めてアプリケーションにアクセスした際、トップページを表示させること | 実装済み | ルートが`home#index`。`home_spec.rb` | |
 | 画面遷移 | ログイン後、コンテンツの利用を開始するのに相応しい画面に遷移させること | 実装済み | `user_sessions_spec.rb`、`guest_sessions_spec.rb`(一般は健康記録、管理者はユーザー管理へ) | |
-| 画面遷移 | 不適切であったり、不要な画面遷移をさせないこと | 実装済み | `access_control_spec.rb`、`error_pages_spec.rb`(404/500) | 本番での目視確認は未検証 |
+| 画面遷移 | 不適切であったり、不要な画面遷移をさせないこと | 実装済み | `access_control_spec.rb`、`error_pages_spec.rb`(404/500) | 本番で一般ゲスト・管理者ゲストの実画面を確認済み(2026-12-24、#55) |
 | 機能 | ログイン機能を実装すること | 実装済み | Devise。`user_registrations_spec.rb`、`user_sessions_spec.rb` | |
 | 機能 | 管理者機能を実装すること | 実装済み | `admin_users_spec.rb`、`access_control_spec.rb`、`guest_safety_spec.rb` | 本番の管理者アカウントでの動作を確認済み(2026-12-20) |
 

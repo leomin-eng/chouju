@@ -57,6 +57,12 @@ RSpec.describe "管理者ユーザー管理", type: :request do
       expect(response.body).not_to include(target.encrypted_password)
     end
 
+    it "編集画面を表示できる" do
+      get edit_admin_user_path(target)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("ユーザー編集", "更新", "詳細へ戻る")
+    end
+
     it "名前を更新できる" do
       patch admin_user_path(target), params: { user: { name: "新しい名前" } }
       expect(response).to redirect_to(admin_user_path(target))

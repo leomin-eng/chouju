@@ -312,3 +312,11 @@ body {
 /* 管理者の表も文字を縦に割らず、狭い幅では横スクロールにする(#55) */
 .admin-table th,
 .admin-table td { white-space: nowrap; }
+
+/* 表は幅に関係なく画面幅に収め、表の中だけ横スクロールにする(#55) */
+.record-table,
+.admin-table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
